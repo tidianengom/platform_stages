@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Plateforme Stages{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'dashboard' %}">Stages & Emplois</a>
+        <div class="d-flex align-items-center gap-2">
+            {% if user.is_authenticated %}
+                <span class="text-white me-2">{{ user.username }} ({{ user.get_role_display }})</span>
+                <a class="btn btn-outline-light btn-sm" href="{% url 'profil' %}">Profil</a>
+                <form method="post" action="{% url 'logout' %}" class="m-0">
+                    {% csrf_token %}
+                    <button class="btn btn-danger btn-sm">Déconnexion</button>
+                </form>
+            {% else %}
+                <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}">Connexion</a>
+                <a class="btn btn-primary btn-sm" href="{% url 'inscription_etudiant' %}">Inscription</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

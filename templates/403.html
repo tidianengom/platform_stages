@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-danger">
+  <h4>Accès refusé</h4>
+  <p>Vous n'avez pas les droits nécessaires pour voir cette page.</p>
+  <a href="{% url 'dashboard' %}" class="btn btn-dark">Retour</a>
+</div>
+{% endblock %}

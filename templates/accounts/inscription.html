@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ titre }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h3>{{ titre }}</h3>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success w-100">Créer mon compte</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

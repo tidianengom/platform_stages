@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card p-4">
+      <h3>Connexion</h3>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary w-100">Se connecter</button>
+      </form>
+      <hr>
+      <a href="{% url 'inscription_etudiant' %}">Inscription étudiant</a>
+      <a href="{% url 'inscription_entreprise' %}">Inscription entreprise</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
