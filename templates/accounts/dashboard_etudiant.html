@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h3 class="mb-3">Bonjour {{ user.get_full_name|default:user.username }} 👋</h3>
+<div class="row g-3 mb-4">
+  {% include 'accounts/_carte_stat.html' with valeur=stats.total libelle='Candidatures' %}
+  {% include 'accounts/_carte_stat.html' with valeur=stats.en_attente libelle='En attente' %}
+  {% include 'accounts/_carte_stat.html' with valeur=stats.acceptees libelle='Acceptées' %}
+  {% include 'accounts/_carte_stat.html' with valeur=stats.refusees libelle='Refusées' %}
+</div>
+
+<div class="card p-3">
+  <div class="d-flex justify-content-between">
+    <h5>Mes dernières candidatures</h5>
+    <a href="{% url 'offre_list' %}" class="btn btn-sm btn-success">Chercher des offres</a>
+  </div>
+  <ul class="list-group list-group-flush">
+    {% for c in dernieres %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ c.offre.titre }}</span><span class="badge bg-secondary">{{ c.get_statut_display }}</span>
+      </li>
+    {% empty %}
+      <li class="list-group-item">Aucune candidature pour l'instant.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

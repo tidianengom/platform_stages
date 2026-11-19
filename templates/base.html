@@ -14,8 +14,12 @@
             <a class="nav-link text-white" href="{% url 'offre_list' %}">Offres</a>
             {% if user.is_entreprise %}
                 <a class="nav-link text-white" href="{% url 'mes_offres' %}">Mes offres</a>
+                <a class="nav-link text-white" href="{% url 'candidatures_recues' %}">Candidatures reçues</a>
             {% endif %}
-        {% endif %}
+            {% elif user.is_etudiant %}
+                <a class="nav-link text-white" href="{% url 'mes_candidatures' %}">Mes candidatures</a>
+            {% endif %}
+        
         <div class="d-flex align-items-center gap-2">
             {% if user.is_authenticated %}
                 <span class="text-white me-2">{{ user.username }} ({{ user.get_role_display }})</span>

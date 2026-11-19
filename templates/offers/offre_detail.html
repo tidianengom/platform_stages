@@ -9,7 +9,11 @@
   </p>
   <p>{{ offre.description|linebreaks }}</p>
 
-  {# Emplacement du bouton "Postuler" (partie 5) #}
+  {% if user.is_etudiant and offre.est_ouverte %}
+    <a href="{% url 'postuler' offre.pk %}" class="btn btn-success mb-3">Postuler à cette offre</a>
+  {% elif user.is_etudiant %}
+    <div class="alert alert-secondary">Cette offre n'accepte plus de candidatures.</div>
+  {% endif %}
 
   <a href="{% url 'offre_list' %}" class="btn btn-outline-dark">← Retour aux offres</a>
 </div>

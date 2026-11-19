@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h3 class="mb-3">{{ user.entreprise.nom }}</h3>
+<div class="row g-3 mb-4">
+  {% include 'accounts/_carte_stat.html' with valeur=stats.offres_total libelle='Offres' %}
+  {% include 'accounts/_carte_stat.html' with valeur=stats.offres_publiees libelle='Offres publiées' %}
+  {% include 'accounts/_carte_stat.html' with valeur=stats.candidatures libelle='Candidatures reçues' %}
+  {% include 'accounts/_carte_stat.html' with valeur=stats.a_traiter libelle='À traiter' %}
+</div>
+
+<div class="card p-3">
+  <div class="d-flex justify-content-between">
+    <h5>Candidatures par offre</h5>
+    <a href="{% url 'candidatures_recues' %}" class="btn btn-sm btn-primary">Voir les candidatures</a>
+  </div>
+  <ul class="list-group list-group-flush">
+    {% for o in par_offre %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ o.titre }}</span><span class="badge bg-primary">{{ o.nb }}</span>
+      </li>
+    {% empty %}
+      <li class="list-group-item">Aucune offre. <a href="{% url 'offre_create' %}">Créer une offre</a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

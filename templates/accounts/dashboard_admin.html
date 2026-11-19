@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord admin{% endblock %}
+{% block content %}
+<h3 class="mb-3">Administration</h3>
+<div class="row g-3 mb-4">
+  {% include 'accounts/_carte_stat.html' with valeur=stats.etudiants libelle='Étudiants' %}
+  {% include 'accounts/_carte_stat.html' with valeur=stats.entreprises libelle='Entreprises' %}
+  {% include 'accounts/_carte_stat.html' with valeur=stats.offres libelle='Offres' %}
+  {% include 'accounts/_carte_stat.html' with valeur=stats.candidatures libelle='Candidatures' %}
+</div>
+
+<div class="row g-3">
+  <div class="col-md-5">
+    <div class="card p-3">
+      <h5>Candidatures par statut</h5>
+      <ul class="list-group list-group-flush">
+        {% for s in par_statut %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ s.statut }}</span><span class="badge bg-dark">{{ s.nb }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between">
+        <h5>Dernières offres</h5>
+        <a href="/admin/" class="btn btn-sm btn-dark">Modérer / gérer les comptes</a>
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for o in offres_a_moderer %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ o.titre }} <small class="text-muted">({{ o.entreprise.nom }})</small></span>
+            <span class="badge bg-secondary">{{ o.get_statut_display }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
