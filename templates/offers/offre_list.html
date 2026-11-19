@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Offres{% endblock %}
+{% block content %}
+<h3 class="mb-3">Offres de stage et d'emploi</h3>
+
+<!-- Formulaire de recherche (GET) -->
+<form method="get" class="card card-body mb-4">
+  <div class="row g-2">
+    <div class="col-md-3">{{ form.q }}</div>
+    <div class="col-md-2">{{ form.type }}</div>
+    <div class="col-md-2">{{ form.secteur }}</div>
+    <div class="col-md-2">{{ form.localisation }}</div>
+    <div class="col-md-2">{{ form.date_limite }}</div>
+    <div class="col-md-1"><button class="btn btn-primary w-100">OK</button></div>
+  </div>
+</form>
+
+{% for offre in offres %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5><a href="{% url 'offre_detail' offre.pk %}">{{ offre.titre }}</a>
+        <span class="badge bg-info">{{ offre.get_type_display }}</span></h5>
+    <p class="mb-1 text-muted">{{ offre.entreprise.nom }} - {{ offre.localisation }}
+       - Date limite : {{ offre.date_limite|date:"d/m/Y" }}</p>
+    <p class="mb-0">{{ offre.description|truncatewords:25 }}</p>
+  </div>
+</div>
+{% empty %}
+<div class="alert alert-secondary">Aucune offre ne correspond à votre recherche.</div>
+{% endfor %}
+
+{% if is_paginated %}
+<nav>
+  <ul class="pagination">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&{{ querystring }}">«</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&{{ querystring }}">»</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

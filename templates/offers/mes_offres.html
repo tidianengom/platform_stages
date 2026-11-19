@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Mes offres{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h3>Mes offres</h3>
+  <a href="{% url 'offre_create' %}" class="btn btn-success">+ Nouvelle offre</a>
+</div>
+
+<table class="table table-striped bg-white">
+  <thead><tr><th>Titre</th><th>Type</th><th>Date limite</th><th>Statut</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for offre in offres %}
+    <tr>
+      <td><a href="{% url 'offre_detail' offre.pk %}">{{ offre.titre }}</a></td>
+      <td>{{ offre.get_type_display }}</td>
+      <td>{{ offre.date_limite|date:"d/m/Y" }}</td>
+      <td>{{ offre.get_statut_display }}</td>
+      <td class="d-flex gap-1">
+        <a href="{% url 'offre_update' offre.pk %}" class="btn btn-sm btn-primary">Modifier</a>
+        {% if offre.statut == 'publiee' %}
+        <form method="post" action="{% url 'offre_cloturer' offre.pk %}"
+              onsubmit="return confirm('Clôturer cette offre ?');">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-warning">Clôturer</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5" class="text-center">Aucune offre pour le moment.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ offre.titre }}{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <h3>{{ offre.titre }} <span class="badge bg-info">{{ offre.get_type_display }}</span></h3>
+  <p class="text-muted">
+    {{ offre.entreprise.nom }} ({{ offre.entreprise.secteur }}) - {{ offre.localisation }}<br>
+    Date limite : {{ offre.date_limite|date:"d/m/Y" }} - Statut : {{ offre.get_statut_display }}
+  </p>
+  <p>{{ offre.description|linebreaks }}</p>
+
+  {# Emplacement du bouton "Postuler" (partie 5) #}
+
+  <a href="{% url 'offre_list' %}" class="btn btn-outline-dark">← Retour aux offres</a>
+</div>
+{% endblock %}
