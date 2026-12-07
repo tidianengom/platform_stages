@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Accueil - Stages & Emplois{% endblock %}
+{% block content %}
+
+<!-- Bandeau de présentation -->
+<div class="p-5 mb-4 bg-dark text-white rounded-3 text-center">
+  <h1 class="display-5 fw-bold">Trouvez votre stage ou votre premier emploi</h1>
+  <p class="lead mx-auto" style="max-width: 700px;">
+    Une plateforme qui met en relation les étudiants, les entreprises et les
+    responsables pédagogiques : consultez les offres, postulez en quelques clics
+    et suivez l'avancement de vos candidatures.
+  </p>
+  <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">Mon tableau de bord</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Se connecter</a>
+      <a href="{% url 'inscription_etudiant' %}" class="btn btn-outline-light btn-lg">Je suis étudiant</a>
+      <a href="{% url 'inscription_entreprise' %}" class="btn btn-outline-light btn-lg">Je suis une entreprise</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Chiffres clés -->
+<div class="row g-3 mb-5 text-center">
+  <div class="col-md-4"><div class="card p-3"><div class="fs-2 fw-bold">{{ nb_offres }}</div><div class="text-muted">Offres ouvertes</div></div></div>
+  <div class="col-md-4"><div class="card p-3"><div class="fs-2 fw-bold">{{ nb_entreprises }}</div><div class="text-muted">Entreprises</div></div></div>
+  <div class="col-md-4"><div class="card p-3"><div class="fs-2 fw-bold">{{ nb_etudiants }}</div><div class="text-muted">Étudiants inscrits</div></div></div>
+</div>
+
+<!-- À qui s'adresse la plateforme -->
+<div class="row g-3 mb-5">
+  <div class="col-md-4">
+    <div class="card h-100 p-3">
+      <h5>🎓 Étudiants</h5>
+      <p class="mb-0">Recherchez par type, secteur, lieu ou date limite, postulez et suivez le statut de chaque candidature.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 p-3">
+      <h5>🏢 Entreprises</h5>
+      <p class="mb-0">Publiez vos offres de stage ou d'emploi, recevez les candidatures et traitez-les depuis votre tableau de bord.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 p-3">
+      <h5>🛡️ Administrateurs</h5>
+      <p class="mb-0">Gérez les comptes, modérez les offres et consultez les statistiques de la plateforme.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Dernières offres -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Dernières offres publiées</h3>
+  {% if user.is_authenticated %}
+    <a href="{% url 'offre_list' %}" class="btn btn-outline-dark btn-sm">Toutes les offres</a>
+  {% endif %}
+</div>
+
+<div class="row g-3 mb-4">
+  {% for offre in offres %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ offre.titre }}
+          <span class="badge bg-info">{{ offre.get_type_display }}</span></h5>
+        <p class="text-muted mb-2">{{ offre.entreprise.nom }} - {{ offre.localisation }}<br>
+          Date limite : {{ offre.date_limite|date:"d/m/Y" }}</p>
+        <p class="card-text">{{ offre.description|truncatewords:20 }}</p>
+      </div>
+      <div class="card-footer bg-white">
+        {# Le détail exige d'être connecté : on envoie vers la connexion, puis retour à l'offre #}
+        {% if user.is_authenticated %}
+          <a href="{% url 'offre_detail' offre.pk %}" class="btn btn-sm btn-primary">Voir l'offre</a>
+        {% else %}
+          <a href="{% url 'login' %}?next={% url 'offre_detail' offre.pk %}" class="btn btn-sm btn-primary">Se connecter pour voir / postuler</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="alert alert-secondary">Aucune offre publiée pour le moment.</div></div>
+  {% endfor %}
+</div>
+
+{% endblock %}

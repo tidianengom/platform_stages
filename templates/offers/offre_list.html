@@ -3,17 +3,7 @@
 {% block content %}
 <h3 class="mb-3">Offres de stage et d'emploi</h3>
 
-<!-- Formulaire de recherche (GET) -->
-<form method="get" class="card card-body mb-4">
-  <div class="row g-2">
-    <div class="col-md-3">{{ form.q }}</div>
-    <div class="col-md-2">{{ form.type }}</div>
-    <div class="col-md-2">{{ form.secteur }}</div>
-    <div class="col-md-2">{{ form.localisation }}</div>
-    <div class="col-md-2">{{ form.date_limite }}</div>
-    <div class="col-md-1"><button class="btn btn-primary w-100">OK</button></div>
-  </div>
-</form>
+
 
 {% for offre in offres %}
 <div class="card mb-3">

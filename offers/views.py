@@ -6,12 +6,35 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView
+from accounts.models import Entreprise, Etudiant
 
 from accounts.permissions import EntrepriseRequiredMixin
 from .forms import OffreForm, RechercheOffreForm
 from .models import Offre
 
 
+class AccueilView(ListView):
+    """Page d'accueil PUBLIQUE (pas de LoginRequiredMixin) :
+    description de la plateforme + dernières offres ouvertes + chiffres clés."""
+    model = Offre
+    template_name = 'offers/accueil.html'
+    context_object_name = 'offres'
+
+    def offres_ouvertes(self):
+        return Offre.objects.filter(statut=Offre.Statut.PUBLIEE,
+                                    date_limite__gte=timezone.localdate())
+
+    def get_queryset(self):
+        # Les 6 plus récentes (le tri -cree_le vient du Meta du modèle)
+        return self.offres_ouvertes().select_related('entreprise')[:6]
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['nb_offres'] = self.offres_ouvertes().count()
+        ctx['nb_entreprises'] = Entreprise.objects.count()
+        ctx['nb_etudiants'] = Etudiant.objects.count()
+        return ctx
+    
 class OffreListView(LoginRequiredMixin, ListView):
     """Liste des offres ouvertes + recherche multicritère + pagination."""
     model = Offre

@@ -62,3 +62,14 @@ class OffreViewTests(OffreBaseTest):
         self.assertEqual(len(reponse.context['offres']), 0)
         reponse = self.client.get(reverse('offre_list'), {'type': 'stage'})
         self.assertEqual(len(reponse.context['offres']), 1)
+        
+class AccueilTests(OffreBaseTest):
+    def test_accueil_public_affiche_offres(self):
+        reponse = self.client.get(reverse('accueil'))      # sans être connecté
+        self.assertEqual(reponse.status_code, 200)
+        self.assertContains(reponse, 'Stage Django')
+
+    def test_accueil_cache_offres_cloturees(self):
+        self.offre.cloturer()
+        reponse = self.client.get(reverse('accueil'))
+        self.assertNotContains(reponse, 'Stage Django')

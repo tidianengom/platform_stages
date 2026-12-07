@@ -89,7 +89,7 @@ AUTH_USER_MODEL = 'accounts.User'
 # Redirections d'authentification
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard'
-LOGOUT_REDIRECT_URL = 'login'
+LOGOUT_REDIRECT_URL = 'accueil'
 
 # Fichiers statiques
 STATIC_URL = 'static/'

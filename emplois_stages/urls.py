@@ -1,10 +1,10 @@
 from django.contrib import admin
 from django.urls import path, include
-from django.views.generic import RedirectView
+from offers.views import AccueilView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', RedirectView.as_view(pattern_name='dashboard', permanent=False)),
+    path('', AccueilView.as_view(), name='accueil'),
     path('', include('accounts.urls')),
     path('offres/', include('offers.urls')),
     path('candidatures/', include('applications.urls')),
